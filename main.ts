@@ -49,7 +49,7 @@ case'LEN':{return S(Z(a[0])).length}
 case'DATE':{const[y,m,d]=a.map(U).map(u);if(y<1900||y>9999)throw e(5);const q=Date.UTC(y,m-1,d)/864e5+25569;if(!(q>=61&&q<=2958465))throw e(5);return q}
 case'YEAR':case'MONTH':case'DAY':{let n=u(U(a[0]));if(n<61||n>2958465)throw e(5);const d=new Date((n-25569)*864e5);return w==='YEAR'?d.getUTCFullYear():w==='MONTH'?d.getUTCMonth()+1:d.getUTCDate()}
 default:throw e(3)}}
-function Q(v){return v==null?'0':E(v)?v.e:typeof v==='number'?''+v:typeof v==='string'?JSON.stringify(v):v?'TRUE':'FALSE'}
+function Q(v){return v==null?'0':E(v)?v.e:typeof v==='number'?''+ +v.toPrecision(15):typeof v==='string'?JSON.stringify(v):v?'TRUE':'FALSE'}
 function D(t){C={};const o=[];
 for(const ln of t.trim().split('\n')){const[r,s]=ln.split('\t'),c=r.charCodeAt(0)&31,n=+r.slice(1),k=n*32+c,x={};if(s[0]==='='){try{x.a=P(s.slice(1));x.f=RF}catch(_){x.a=[6,1];x.f=[]}o.push([r,k])}else if(s[0]==="'")x.v=s.slice(1);else if(s==='TRUE'||s==='FALSE')x.v=s==='TRUE';else if(s&&!isNaN(+s))x.v=+s;else x.v=s;C[k]=x}
 for(const[,k]of o){const x=C[k];x.e=[];for(const q of x.f)for(let rr=q[2];rr<=q[4];rr++)for(let cc=q[1];cc<=q[3];cc++){const k2=rr*32+cc,y=C[k2];if(y?.a)x.e.push(k2)}}
